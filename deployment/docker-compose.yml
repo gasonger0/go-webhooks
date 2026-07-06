@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:15.18-trixie
+    restart: always
+    shm_size: 128mb
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRESS_PASSWORD=123456
+      - POSTGRES_DB=webhooks
+  queue:
+    image: rabbitmq:4.3
+    restart: always
+    environment:
+      - RABBITMQ_DEFAULT_USER=user
+      - RABBITMQ_DEFAULT_PASS=123456
+  metrics:
+
+networks:
