@@ -19,6 +19,12 @@ type IngestRequest struct {
 	Timeout     time.Duration `json:"timeout"`
 }
 
+type IngestResponse struct {
+	ID     string `json:"id"`
+	Status string `json:"status"`
+	Err    string `json:"err,omitempty"`
+}
+
 type Service interface {
 	Ingest(ctx context.Context, req IngestRequest) (*domain.WebhookEvent, error)
 }
